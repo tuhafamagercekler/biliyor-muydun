@@ -73,18 +73,18 @@ function pro(){m.append(el('h1','','Gizem Dosyaları'),el('p','muted','Pro yakı
   const d=el('div','card');tint(d,{c:['#a23fa8','#52185c']});d.append(el('div','big-e','🔒'),el('div','cat','Pro · yakında'),el('h2','',t),el('div','',q));m.append(d)}}
 function draw(){m.replaceChildren();
  if(tab==='bugun'){const today_=card(surprise||all[(today*37)%all.length]);m.append(el('h1','','Biliyor muydun?'),el('p','muted',new Date().toLocaleDateString('tr-TR',{weekday:'long',day:'numeric',month:'long'})),
-   el('span','pill','🔥 '+st.n+' günlük seri'),el('span','pill','👀 '+seen.filter(f=>all.some(x=>x.f===f)).length+'/'+all.length+' keşfedildi'),
+   el('span','pill','🔥 '+st.n+' günlük seri'),
    today_,el('button','big','🎲 Beni şaşırt',()=>{const un=all.filter(x=>!seen.includes(x.f));surprise=rnd(un.length?un:all);go()}))}
  else if(tab==='oyun')play();
  else if(tab==='pro')pro();
  else if(tab==='favori'){m.append(el('h1','','Favoriler'),el('p','muted',favs.length?favs.length+' bilgi':'Beğendiğin bilgilerde ☆ simgesine dokun.'));all.filter(x=>favs.includes(x.f)).forEach(x=>m.append(card(x)))}
- else if(open){const bar=el('div','bar'),fill=el('i');fill.style.width=(i+1)/open.f.length*100+'%';bar.append(fill);
-   m.append(el('button','back','‹ Kategoriler',()=>{open=null;go()}),el('h1','',open.e+' '+open.t),el('p','muted',(i+1)+' / '+open.f.length),bar,el('h2','',''),card({f:open.f[i],c:open}),
+ else if(open){
+   m.append(el('button','back','‹ Kategoriler',()=>{open=null;go()}),el('h1','',open.e+' '+open.t),card({f:open.f[i],c:open}),
    el('button','big','Sıradaki bilgi →',()=>{i=(i+1)%open.f.length;go()}))}
  else{m.append(el('h1','','Keşfet'),el('p','muted','Bir kategori seç'));const g=el('div','grid');
-   C.forEach(c=>{const n=c.f.filter(f=>seen.includes(f)).length,b=el('button','tile','',()=>{open=c;i=Math.max(0,c.f.findIndex(f=>!seen.includes(f)));go()});tint(b,c);
-    const bar=el('span','bar'),fill=el('i');fill.style.width=n/c.f.length*100+'%';bar.append(fill);
-    b.append(el('span','e',c.e),el('span','n',c.t),el('span','s',n+'/'+c.f.length+' keşfedildi'),bar);g.append(b)});m.append(g)}
+   C.forEach(c=>{const b=el('button','tile','',()=>{open=c;i=Math.max(0,c.f.findIndex(f=>!seen.includes(f)));go()});tint(b,c);
+    
+    b.append(el('span','e',c.e),el('span','n',c.t));g.append(b)});m.append(g)}
  document.querySelectorAll('nav button').forEach(b=>b.dataset.t===tab?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'))}
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{tab=b.dataset.t;open=null;go()});
 draw();
