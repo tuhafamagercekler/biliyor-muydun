@@ -55,7 +55,7 @@ function card(x){const {f,c}=x,d=el('div','card'+(fresh?' new':''));tint(d,c);
  if(!seen.includes(f)){seen.push(f);save('seen',seen)}
  d.append(el('div','big-e',c.e),el('div','cat',c.e+' '+c.t),el('p','fact',f));
  d.append(el('button','chip',favs.includes(f)?'★ Favoride':'☆ Favori',()=>{favs=favs.includes(f)?favs.filter(y=>y!==f):[f,...favs];save('favs',favs);fresh=false;draw()}));
- const s=el('button','chip','↗ Paylaş',async()=>{const text='Biliyor muydun? '+f+' '+location.href;
+ const s=el('button','chip','↗ Paylaş',async()=>{const text='Biliyor muydun? '+f+' '+new URL('.',document.baseURI).href;
   try{await navigator.share({text})}catch(e){if(e.name!=='AbortError')try{await navigator.clipboard.writeText(text);s.textContent='Kopyalandı'}catch(y){}}});
  d.append(s);return d}
 const rnd=a=>a[Math.random()*a.length|0];
